@@ -3,6 +3,17 @@
 include("funciones/func_mysql.php");
 conectar();
 mysqli_query($con,"SET NAMES 'utf8'");
+
+// Quien en usados sólo carga campos sueltos (funciones/permisos_usados.php) guarda
+// por guardar_usado_parcial.php. Este endpoint pisa la ficha entera: a ellos no.
+@session_start();
+require_once(__DIR__ . '/funciones/permisos_usados.php');
+if (isset($_SESSION['id']) && usados_solo_parcial($_SESSION['id'])) {
+	http_response_code(403);
+	echo "<script>swal('Sin permiso', 'Sólo podés cargar Entrega y Nro Remito.', 'error');</script>";
+	exit;
+}
+
 extract($_POST);
 // var_dump($_POST);
 

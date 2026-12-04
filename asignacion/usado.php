@@ -29,6 +29,11 @@ if ($id_perfil<>14) {
 	$asesor_class='input-asesor';
 }
 
+// Campos sueltos que este usuario carga por guardado parcial (Cancelación /
+// Entrega): lista en funciones/permisos_usados.php.
+require_once(__DIR__ . '/funciones/permisos_usados.php');
+$campos_parciales = usados_campos_parciales($id_usuario);
+
 if (isset($nuevaUnidad)) { // alta de nueva unidad
 
 	$SQL="SELECT MAX(nro_unidad) as nro_unidad FROM asignaciones_usados";
@@ -381,7 +386,9 @@ if ($cant>=1) {
 				</div>
 
 				<?php
-						if ($id_usuario==136 OR $id_usuario==87 or $id_usuario==119 or $id_usuario==120 OR $id_usuario==31 OR $id_usuario==50 OR $id_usuario==14 OR $id_usuario==96) {
+						// 14 / 96 (Gutierrez) cargan la Cancelación vía funciones/permisos_usados.php
+						// (sólo ese campo: la Entrega no).
+						if ($id_usuario==136 OR $id_usuario==87 or $id_usuario==119 or $id_usuario==120 OR $id_usuario==31 OR $id_usuario==50) {
 							$lectura = "";
 						 }
 						   ?>
@@ -389,7 +396,7 @@ if ($cant>=1) {
 				<div class="form-linea centrar-texto">
 					<div class="ancho-1-3">
 						<label class="ancho-1-3" for="">Fecha</label>
-						<input class="form-inputs input-fecha" type="date" size="5" name="fecha_cancelacion" value="<?php echo $unidad['fecha_cancelacion']; ?>" <?php echo $lectura; ?>>
+						<input class="form-inputs input-fecha" type="date" size="5" name="fecha_cancelacion" value="<?php echo $unidad['fecha_cancelacion']; ?>" <?php echo in_array('fecha_cancelacion', $campos_parciales) ? '' : $lectura; ?>>
 					</div>
 
 
@@ -411,11 +418,11 @@ if ($cant>=1) {
 				<div class="form-linea centrar-texto">
 					<div class="ancho-1-3">
 						<label class="ancho-1-3" for="">Entrega</label>
-						<input class="form-inputs input-fecha" type="date" size="5" name="fec_entrega" id="fec_entrega" value="<?php echo $unidad['fec_entrega']; ?>" <?php echo $lectura; ?>>
+						<input class="form-inputs input-fecha" type="date" size="5" name="fec_entrega" id="fec_entrega" value="<?php echo $unidad['fec_entrega']; ?>" <?php echo in_array('fec_entrega', $campos_parciales) ? '' : $lectura; ?>>
 					</div>
 					<div class="ancho-50">
 						<label class="ancho-35" for="">Nro Remito</label>
-						<input class="form-inputs" type="text" size="10" name="nro_remito" value="<?php echo $unidad['nro_remito']; ?>" <?php echo $lectura; ?>>
+						<input class="form-inputs" type="text" size="10" name="nro_remito" value="<?php echo $unidad['nro_remito']; ?>" <?php echo in_array('nro_remito', $campos_parciales) ? '' : $lectura; ?>>
 					</div>
 
 				</div>
@@ -440,6 +447,26 @@ if ($cant>=1) {
 	 if ($id_usuario == 94) {
 		$id_perfil = 14;
 		}
+
+	// Botón de la ficha:
+	//   'guardar'  -> guardado completo (guardar_usado.php)
+	//   'reservar' -> asesor sobre unidad libre (también guardar_usado.php)
+	//   'parcial'  -> sólo los campos de funciones/permisos_usados.php, por
+	//                 guardar_usado_parcial.php. Va cuando no corresponde ninguno
+	//                 de los otros dos (o si el usuario es sólo-parcial).
+	$boton = '';
+	if (usados_solo_parcial($id_usuario)) {
+		$boton = 'parcial';
+	} elseif ($unidad['id_estado'] == 1 OR $id_perfil!=3) {
+		if ($id_usuario==136 OR $id_perfil==14 OR $id_usuario==87 or $id_perfil==5 OR $id_usuario == 31 OR $id_usuario == 50) {
+			$boton = 'guardar';
+		} elseif ($id_perfil==3 AND $unidad['reservada']==0 AND $cant<=0) {
+			$boton = 'reservar';
+		}
+	}
+	if ($boton == '' AND count($campos_parciales) > 0) {
+		$boton = 'parcial';
+	}
  ?>
 
 		<div class="zona-botones">
@@ -448,14 +475,14 @@ if ($cant>=1) {
 					<input type="submit" class="botones btn-cancelar" value="Cancelar">
 				</div>
 				<div class="ancho-20 derecha-texto">
-					<?php if ($unidad['id_estado'] == 1 OR $id_perfil!=3): ?>
-						<?php if ($id_usuario==136 OR $id_perfil==14 OR $id_usuario==87 or $id_perfil==5 OR $id_usuario == 31 OR $id_usuario == 50) { ?>
-							<input type="submit" class="botones btn-aceptar" value="Guardar">
-						<?php }else { ?>
-							<?php if ($id_perfil==3 AND $unidad['reservada']==0 AND $cant<=0) {?>
-								<input type="submit" class="botones btn-aceptar" value="Reservar">
-							<?php }
-						 	}?>
+					<?php if ($boton == 'guardar'): ?>
+						<input type="submit" class="botones btn-aceptar" value="Guardar">
+					<?php elseif ($boton == 'reservar'): ?>
+						<input type="submit" class="botones btn-aceptar" value="Reservar">
+					<?php elseif ($boton == 'parcial'): ?>
+						<!-- js/form_usados.js: deshabilita el resto de la ficha y guarda por guardar_usado_parcial.php -->
+						<input type="hidden" id="campos_parciales" value="<?php echo implode(',', $campos_parciales); ?>">
+						<input type="submit" class="botones btn-aceptar" value="Guardar">
 					<?php endif ?>
 				</div>
 			</div>

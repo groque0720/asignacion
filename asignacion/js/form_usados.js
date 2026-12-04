@@ -360,6 +360,18 @@ if ($('#id_perfil').val()==3) {
 
 }
 
+// Guardado parcial (usado.php, lista en funciones/permisos_usados.php): toda la
+// ficha deshabilitada menos los campos habilitados al usuario. Lo deshabilitado
+// no viaja en el POST, y guardar_usado_parcial.php sólo actualiza esos campos.
+var camposParciales = ($('#campos_parciales').length && $('#campos_parciales').val() != '') ? $('#campos_parciales').val().split(',') : [];
+
+if (camposParciales.length > 0) {
+	$('.form-unidad').find('input, select, textarea')
+		.not('[type=hidden], [type=submit]')
+		.filter(function() { return $.inArray(this.name, camposParciales) === -1; })
+		.prop('disabled', true);
+}
+
 
 
 $(".form-unidad").submit(function(event) {
@@ -451,7 +463,7 @@ $(".form-unidad").submit(function(event) {
 		//var $guardado = $('#guardado').val();
 
 		$.ajax({
-			url:"guardar_usado.php",
+			url: camposParciales.length > 0 ? "guardar_usado_parcial.php" : "guardar_usado.php",
 			cache:false,
 			type:"POST",
 			data:$(this).serialize(),
@@ -459,11 +471,16 @@ $(".form-unidad").submit(function(event) {
 				$(".mod").hide();
 	 			$(".lienzo-unidad").hide();
 	 			$(".contenido-principal").html(result);
-				
+
 				// Crear un iframe oculto para hacer la petición de forma independiente
 				if (originalPrecio) { //
 					enviarDatosAPI(dominio, interno, originalPrecio, vehiculo, año, km, color, id_estado_certificado, estado_reserva, entregado, id_estado);
 				}
+			},
+			error:function(xhr){
+				// Sin permiso / unidad inexistente: el endpoint responde 403/404 con un swal.
+				$(".mod").hide();
+				$("#mensajes_unidad").html(xhr.responseText);
 			}
 		});
 	}
