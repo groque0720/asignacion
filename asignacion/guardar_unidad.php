@@ -11,6 +11,14 @@ $id_sucursal=$_SESSION["idsuc"];
 $id_usuario = $_SESSION["id"];
 $nom_asesor=$_SESSION["usuario"];
 
+// Gestoría sólo carga Entrega / Nro Remito / Fec. Insc / Patente, por
+// guardar_unidad_gestoria.php. Este endpoint pisa la ficha entera: a ellos no.
+require_once(__DIR__ . '/funciones/permisos_gestoria.php');
+if (es_solo_gestoria($id_usuario)) {
+	echo "<script>swal('Sin permiso', 'Sólo podés cargar Entrega, Nro Remito, Fec. Insc y Patente.', 'error');</script>";
+	exit;
+}
+
 // $autorizados = []
 
 
@@ -204,52 +212,5 @@ if ($estaba_pisada==false) {
 } //en fin de if que consulta si ya estaba pisada la unidad
 
 $modelo_activo = $id_modelo;
-
-if ($_POST['es_planilla_tpa']!='es_tpa') {
-
-	if ($_POST['id_perfil']==5 ) { // si es planilla entrega
-
-		if ($_POST['es_planilla_entregas']!='es_entrega') { // si es distinto de entregas cargar la planilla asignación
-
-			if ($text_busqueda!='' AND $text_busqueda!=null ) {
-				$abuscar=$text_busqueda;
-				include ('busqueda_rapida_unidades_cuerpo.php');
-			}else{
-				include ('contenido_relleno.php');
-			}
-
-		}else{ // si es igual a planilla entregas cargo contenido de la planilla de entregas
-
-			if ($text_busqueda!='' AND $text_busqueda!=null ) {
-				$abuscar=$text_busqueda;
-				include ('entregas_busqueda_rapida_unidades_cuerpo.php');
-			}else{
-				include('entregas_contenido_relleno.php');
-			}
-
-		}
-
-
-	}else{ // cargo la planilla de asignacion
-
-
-		if ($text_busqueda!='' AND $text_busqueda!=null ) {
-			$abuscar=$text_busqueda;
-			include ('busqueda_rapida_unidades_cuerpo.php');
-		}else{
-			include ('contenido_relleno.php');
-		}
-
-	}
-
-}else{
-
-	if ($text_busqueda!='' AND $text_busqueda!=null ) {
-		$abuscar=$text_busqueda;
-		include ('plan_ahorro_busqueda_rapida_unidades_cuerpo.php');
-	}else{
-		include ('plan_ahorro_contenido_relleno_total.php');
-
-}
-}
+include('guardar_unidad_recargar.php');
  ?>}

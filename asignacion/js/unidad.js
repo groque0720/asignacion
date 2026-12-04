@@ -99,6 +99,29 @@ $("#costo_z").focusout(function() {
 $(".form-unidad").submit(function(event) {
 	event.preventDefault();
 
+	// Gestoría (unidad.php, $solo_gestoria): guarda sólo Entrega / Nro Remito /
+	// Fec. Insc / Patente por su endpoint; las validaciones de abajo son de
+	// campos que no puede tocar.
+	if ($('#solo_gestoria').val()==1) {
+		$(".mod").show();
+		$.ajax({
+			url:"guardar_unidad_gestoria.php",
+			cache:false,
+			type:"POST",
+			data:$(this).serialize(),
+			success:function(result){
+				$(".mod").hide();
+				$(".lienzo-unidad").hide();
+				$(".contenido-principal").html(result);
+			},
+			error:function(xhr){
+				$(".mod").hide();
+				$("#mensajes_unidad").html(xhr.responseText);
+			}
+		});
+		return;
+	}
+
 
 	//cargo automaticamente la fecha limite de cancelacion si tiene fecha de reserva y fecha de llegada
 	if ($('#fec_reserva').val()!='' && $('#fec_reserva').val()!=null && $('#fec_arribo').val()!='' && $('#fec_arribo').val()!=null) {
@@ -265,6 +288,15 @@ if ($('#id_perfil').val()==3) {
 	$('#id_sucursal option:not(:selected)').attr('disabled',true);
 
 }
+// Gestoría: deshabilito toda la ficha menos Entrega, Nro Remito, Fec. Insc y
+// Patente (Entrega/Remito pueden venir ya deshabilitados desde unidad.php si la
+// unidad no está cancelada: eso se respeta, acá no se habilita nada).
+if ($('#solo_gestoria').val()==1) {
+	$('.form-unidad').find('input, select, textarea')
+		.not('[type=hidden], [type=submit], [name=fec_entrega], [name=nro_remito], [name=fec_inscripcion], [name=patente]')
+		.prop('disabled', true);
+}
+
 //script para que los chicos de entrega no puedan cambiar el destino de las unidades.
 // if ($('#id_perfil').val()==5) {
 // 	$('#id_sucursal option:not(:selected)').attr('disabled',true);

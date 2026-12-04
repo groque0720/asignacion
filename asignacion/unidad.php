@@ -34,6 +34,12 @@ if ($id_perfil<>14 AND $id_perfil<>5 AND $id_usuario<>14) {
 $usuarios_editan_colores = array(16, 106, 14, 94);
 $puede_editar_colores = in_array((int)$id_usuario, $usuarios_editan_colores);
 
+// Gestoría: sólo Entrega, Nro Remito, Fec. Insc y Patente (lista en
+// funciones/permisos_gestoria.php). El resto lo deshabilita js/unidad.js y el
+// guardado va por guardar_unidad_gestoria.php.
+require_once(__DIR__ . '/funciones/permisos_gestoria.php');
+$solo_gestoria = es_solo_gestoria($id_usuario);
+
 if (isset($nuevaUnidad)) { // alta de nueva unidad
 
 	$SQL="SELECT MAX(nro_unidad) as nro_unidad FROM asignaciones";
@@ -78,6 +84,7 @@ if ($cant>=1) {
 		<input type="hidden" name="asesor_a_reservar" id="asesor_a_reservar" value="<?php echo $id_usuario; ?>">
 		<input type="hidden" name='id_perfil' id="id_perfil" value="<?php echo $id_perfil; ?>">
 		<input type="hidden" name="puede_editar_colores" id="puede_editar_colores" value="<?php echo $puede_editar_colores ? 1 : 0; ?>">
+		<input type="hidden" id="solo_gestoria" value="<?php echo $solo_gestoria ? 1 : 0; ?>">
 		<input type="hidden" name='suc_a_reservar' id="suc_a_reservar" value="<?php echo $id_sucursal; ?>">
 
 		<!-- <div class="titulo centrar-texto">
@@ -547,11 +554,11 @@ if ($cant>=1) {
 				<div class="form-linea centrar-texto">
 					<div class="ancho-50">
 						<label class="ancho-45" for="">Fec. Insc</label>
-						<input class="form-inputs input-fecha" type="date" size="5" name="fec_inscripcion" value="<?php echo $unidad['fec_inscripcion']; ?>" <?php echo ''.$lectura; ?>>
+						<input class="form-inputs input-fecha" type="date" size="5" name="fec_inscripcion" value="<?php echo $unidad['fec_inscripcion']; ?>" <?php echo $solo_gestoria ? '' : $lectura; ?>>
 					</div>
 					<div class="ancho-50">
 						<label class="ancho-35" for="">Patente</label>
-						<input class="form-inputs" type="text" size="8" name="patente" value="<?php echo $unidad['patente']; ?>" <?php echo $lectura; ?>>
+						<input class="form-inputs" type="text" size="8" name="patente" value="<?php echo $unidad['patente']; ?>" <?php echo $solo_gestoria ? '' : $lectura; ?>>
 					</div>
 
 				</div>
@@ -643,7 +650,11 @@ if ($cant>=1) {
 						</a>
 					<?php endif; ?>
 				</div>
-						<?php if ($unidad['no_disponible'] != 1 or $id_usuario == 11 or $id_usuario == 56 OR $id_usuario == 16): ?>
+						<?php if ($solo_gestoria): ?>
+							<div class="ancho-20 derecha-texto">
+								<input type="submit" class="botones btn-aceptar" value="Guardar">
+							</div>
+						<?php elseif ($unidad['no_disponible'] != 1 or $id_usuario == 11 or $id_usuario == 56 OR $id_usuario == 16): ?>
 							<div class="ancho-20 derecha-texto">
 								<?php if ($id_usuario==136 OR $id_perfil==14 OR $id_perfil==5 OR $id_usuario == 94 OR $id_usuario == 31 OR $id_usuario == 50 OR $id_usuario == 14) { ?>
 									<input type="submit" class="botones btn-aceptar" value="Guardar">
