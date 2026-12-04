@@ -1,24 +1,30 @@
 <?php
 
-// Devuelve la URL de destino post-login según el usuario (dashboard / idperfil).
+// Destino post-login según el usuario (dashboard / idperfil).
 //
-// IMPORTANTE: mantener sincronizado con el bloque de redirección de
-// login/validarusuario.php — es la misma tabla idperfil -> URL. Si se agrega
-// un perfil nuevo allá, agregarlo también acá (lo usa cambiar_clave.php al
-// terminar el cambio de clave forzado).
+// va_al_dashboard() es la ÚNICA lista de usuarios que van al dashboard: la usan
+// login/validarusuario.php (login normal) y destino_login() (cambiar_clave.php,
+// al terminar el cambio de clave forzado). Para sumar un usuario, agregarlo acá.
+//
+// La tabla idperfil -> URL de destino_login() sigue duplicada en el bloque de
+// redirección de validarusuario.php: si se agrega un perfil allá, agregarlo acá.
 
-function destino_login($campo) {
-
-	// Usuarios que van al dashboard contable, sin importar el perfil.
+// ¿El usuario va al dashboard contable, sin importar el perfil?
+function va_al_dashboard($campo) {
 	$usuariosDashboard = [
 		11, 13, 14, 15, 16, 28, 31, 36, 37, 41,
 		45, 47, 51, 56, 57, 59, 65, 66, 68, 71,
 		72, 79, 82, 83, 87, 89, 91, 93, 94, 96, 101, 102,
 		104, 106, 111, 116, 117, 119, 120, 121, 124, 125,
-		132, 135, 136, 138, 139, 144, 146, 147, 163,
+		132, 135, 136, 138, 139, 144, 146, 147, 163, 166, 167,
 	];
 
-	if (in_array((int)$campo['idusuario'], $usuariosDashboard, true) || $campo['id_negocio'] == 2) {
+	return in_array((int)$campo['idusuario'], $usuariosDashboard, true) || $campo['id_negocio'] == 2;
+}
+
+function destino_login($campo) {
+
+	if (va_al_dashboard($campo)) {
 		return "../dashboard/index.php";
 	}
 

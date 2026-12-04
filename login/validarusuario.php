@@ -1,5 +1,6 @@
 <?php
 include("funciones/func_mysql.php");
+require_once(__DIR__ . "/funciones/destino_login.php");
 require_once(__DIR__ . "/../comun/clave.php");
 conectar();
 mysqli_query($con, "SET NAMES 'utf8'");
@@ -58,15 +59,8 @@ $SQL="INSERT INTO sesiones (id_usuario, nombre, fecha, hora, latitud, longitud, 
 mysqli_query($con, $SQL);
 
 // Usuarios que, al loguearse, son redirigidos al dashboard contable.
-$usuariosDashboard = [
-	11, 13, 14, 15, 16, 28, 31, 36, 37, 41,
-	45, 47, 51, 56, 57, 59, 65, 66, 68, 71,
-	72, 79, 82, 83, 87, 89, 91, 93, 94, 96, 101, 102,
-	104, 106, 111, 116, 117, 119, 120, 121, 124, 125,
-	132, 135, 136, 138, 139, 144, 146, 147, 163, 166, 167,
-];
-
-if (in_array((int)$campo['idusuario'], $usuariosDashboard, true) or $campo['id_negocio'] == 2) {
+// La lista vive en funciones/destino_login.php (va_al_dashboard): una sola fuente.
+if (va_al_dashboard($campo)) {
 		echo '<script>	window.location.href = "../dashboard/index.php";</script>';
 	}else{
 
