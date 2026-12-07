@@ -20,6 +20,13 @@ function txt($con, $v) {
     return mysqli_real_escape_string($con, (string)$v);
 }
 
+// El botón de editar sólo se muestra a quien puede editar, pero el endpoint
+// también lo valida: si no, cualquier usuario logueado podría hacer el POST.
+if (empty($puedeEditar)) {
+    $salida = ["ok" => false, "error" => "No tenés permiso para editar"];
+    return;
+}
+
 $id   = isset($_POST['id'])   ? (int)$_POST['id']   : 0;
 $nrou = isset($_POST['nrou']) ? (int)$_POST['nrou'] : 0;
 
