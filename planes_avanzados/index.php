@@ -12,10 +12,12 @@
         exit();
     }
     $userId = $_SESSION["id"];
-    $usersAdmin = ['56','81','11','144'];
+    $usersAdmin = ['56','81','11','144','152'];
     // 56 Mauro Vargas
     // 81 Santiago Galiano
     // 11 Admin
+    // 144 Kusmerik Vanina
+    // 152 Cristian De Los Santos
     $isAdmin = in_array($userId, $usersAdmin);
 
 

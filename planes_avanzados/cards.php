@@ -12,7 +12,7 @@
         exit();
     }
     $userId = $_SESSION["id"];
-    $usersAdmin = ['56','81','11'];
+    $usersAdmin = ['56','81','11','152'];
     $userEFV = ['47']; // Usuarios que pueden ver los planes de EFV
     // 56 Mauro Vargas
     // 81 Santiago Galiano

@@ -12,7 +12,7 @@ if ($_SESSION["autentificado"] != "SI") {
 }
 
 $userId = $_SESSION["id"];
-$usersAdmin = ['56', '81', '11'];
+$usersAdmin = ['56', '81', '11', '152'];
 $isAdmin = in_array($userId, $usersAdmin);
 
 // Datos
