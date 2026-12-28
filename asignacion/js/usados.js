@@ -42,6 +42,14 @@ $(".borrar-unidad").click(function(event) {
 						$(".sweet-alert").hide();
 						
 						// swal("Borrado", "La unidad se ha eliminado", "success");
+					},
+					error:function(xhr){
+						// No se borró: la fila queda visible para poder reintentar.
+						$(".mod").hide();
+						var motivo = xhr.status == 502 ? xhr.responseText : "No hubo respuesta del servidor.";
+						setTimeout(function(){
+							swal("No se eliminó la unidad", motivo + "\n\nProbá de nuevo en unos minutos.", "error");
+						}, 300);
 					}
 				});
 	 });
