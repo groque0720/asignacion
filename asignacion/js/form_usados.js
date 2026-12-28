@@ -440,27 +440,9 @@ $(".form-unidad").submit(function(event) {
 	if ($band==0) {
 		$(".mod").show();
 		
-		// Guardar los valores originales antes de enviar
-		var originalPrecio = $("#precio_venta").val();
-		var dominio = $("#dominio").val().trim().toUpperCase();
-		var interno = $("#interno").val().trim();
-		var vehiculo = $("#vehiculo").val().trim(); //ver
-		var año = $("#año").val()
-		var km = $("#km").val()
-		var color = $("#id_color").val()
-		var id_estado_certificado = $("#id_estado_certificado").val()
-		var estado_reserva = $("#estado_reserva").val()
-		var id_estado = $("#id_estado").val()
-
-		//Ahora guardo el estado de la reserva a "entregado" solo si la fecha de entrega está establecida
-		if ($('#fec_entrega').val() != '') {
-			var entregado = 1;
-		} else {
-			var entregado = 0;
-		}
-		
-		//Guardado
-		//var $guardado = $('#guardado').val();
+		// Se toman antes de guardar: después se reemplaza el contenido de la pantalla
+		var id_unidad = $.trim($("#id_unidad").val());
+		var interno = $.trim($("#interno").val());
 
 		$.ajax({
 			url: camposParciales.length > 0 ? "guardar_usado_parcial.php" : "guardar_usado.php",
@@ -472,10 +454,7 @@ $(".form-unidad").submit(function(event) {
 	 			$(".lienzo-unidad").hide();
 	 			$(".contenido-principal").html(result);
 
-				// Crear un iframe oculto para hacer la petición de forma independiente
-				if (originalPrecio) { //
-					enviarDatosAPI(dominio, interno, originalPrecio, vehiculo, año, km, color, id_estado_certificado, estado_reserva, entregado, id_estado);
-				}
+				enviarDatosAPI(id_unidad, interno);
 			},
 			error:function(xhr){
 				// Sin permiso / unidad inexistente: el endpoint responde 403/404 con un swal.
@@ -486,44 +465,25 @@ $(".form-unidad").submit(function(event) {
 	}
 });
 
-// Función para enviar datos a la API usando AJAX
-function enviarDatosAPI(dominio, interno, precio, vehiculo, año, km, color, id_estado_certificado, estado_reserva, entregado, id_estado) {
-    // Crear objeto con los datos para enviar a la API
-    var datosAPI = {
-        dominio: dominio,
-        interno: interno,
-        precio_venta: precio,
-        vehiculo: vehiculo,
-        año: año,
-        km: km,
-        color: color,
-        id_estado_certificado: id_estado_certificado,
-        estado_reserva: estado_reserva,
-        entregado: entregado,
-        id_estado: id_estado
-    };
-    
-    // Realizar la petición AJAX
-    $.ajax({
-        url: 'enviar_api_usados.php',
-        type: 'POST',
-        data: datosAPI,
-        dataType: 'json',
-        success: function(response) {
-            // Mostrar mensaje en consola
-            console.log('Precio actualizado en API: ' + precio + ' para dominio ' + dominio);
-            
-            // Si queremos mostrar algún mensaje de éxito, podríamos hacerlo aquí
-            if (response.success) {
-                console.log('Datos enviados correctamente a la API externa');
-            } else {
-                console.error('Error al enviar datos a la API externa: ' + response.message);
-            }
-        },
-        error: function(xhr, status, error) {
-            console.error('Error en la solicitud AJAX: ' + error);
-        }
-    });
-    
-    console.log("Enviando datos a API:", dominio, interno, precio);
+// Avisa al panel de la página web cómo quedó la unidad. enviar_api_usados.php lee
+// los datos de la base; acá sólo se muestra un aviso si el panel no los recibió.
+function enviarDatosAPI(id_unidad, interno) {
+	function avisar(motivo) {
+		swal("No se actualizó la página web", "La unidad " + interno + " se guardó en asignación, pero el panel no recibió los datos.\n\nMotivo: " + motivo + "\n\nVolvé a guardarla para reintentar.", "warning");
+	}
+
+	$.ajax({
+		url: 'enviar_api_usados.php',
+		type: 'POST',
+		data: {id_unidad: id_unidad},
+		dataType: 'json',
+		success: function(response) {
+			if (!response.success) {
+				avisar(response.message);
+			}
+		},
+		error: function() {
+			avisar("no hubo respuesta del servidor.");
+		}
+	});
 }
