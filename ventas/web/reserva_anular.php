@@ -66,7 +66,7 @@ if ($res["enviada"]>0) {
 	//$mensaje .= "UNIDAD: ".$res["grupo"]." - ".$res['modelo']." ".$res["detalleu"]."\n";
 	//$mensaje .= " \n";
 	//$mensaje .= "CAUSA DE ANULACION:".$_GET["obser"]."\n";
-	//$mensaje .= "Link: http://dyvsa.com.ar/web/reserva_web.php?IDrecord=".$_GET["idres"];
+	//$mensaje .= "Link: https://asignacion.derkayvargas.com/ventas/web/reserva_web.php?IDrecord=".$_GET["idres"];
 
 	//mail($parauno, $titulo, $mensaje, $headers);
 

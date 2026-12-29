@@ -117,7 +117,7 @@ if ($_POST["enviado"] == 1 ) {
 	$mensaje .= "CLIENTE: ".$_POST["nombre"]."\n";
 	$mensaje .= "UNIDAD: ".$grupo["grupo"]." - ".$modelo['modelo']." ".$_POST["detalleu"]."\n";
 	$mensaje .= "ENTREGA: ".$_POST["mesentrega"]." - ".$_POST["anoentrega"]."\n";
-	$mensaje .= "Link: http://dyvsa.com.ar/web/reserva_web.php?IDrecord=".$_POST["nrores"];
+	$mensaje .= "Link: https://asignacion.derkayvargas.com/ventas/web/reserva_web.php?IDrecord=".$_POST["nrores"];
 
 	// Carga de las notificaciones
 	$hora=date( 'H:i');
@@ -173,7 +173,7 @@ if ($_POST["enviado"] > 1) {
 	$mensaje .= "UNIDAD: ".$grupo["grupo"]." - ".$modelo['modelo']." ".$_POST["detalleu"]."\n";
 	$mensaje .= "ENTREGA: ".$_POST["mesentrega"]." - ".$_POST["anoentrega"]."\n";
 	$mensaje .= "OBSERVACION: ".$_POST["obs_cambio"]."\n";
-	$mensaje .= "LINK: http://dyvsa.com.ar/web/reserva_web.php?IDrecord=".$_POST["nrores"];
+	$mensaje .= "LINK: https://asignacion.derkayvargas.com/ventas/web/reserva_web.php?IDrecord=".$_POST["nrores"];
 
 
 if (($_POST["compra"]=="Usado") || (($_POST["marcau"]!="") && ($_POST["tipou"]!="") && ($_POST["modelou"]!=""))) {

@@ -83,7 +83,7 @@ mysqli_query($con, $SQL);
 // $mensaje = "SE NOTIFICA QUE EL CREDITO DEL CLIENTE: '".$_POST["cliente"]."'\n OPERACION DE: '".$_POST["asesor"]."'\n";
 // $mensaje .= "ESTA EN EL ESTADO DE '".$_POST["opcion"]."'\n";
 // $mensaje .= "OBSERVACION: ".$_POST["observacion"]."\n";
-// $mensaje .= "LINK: http://dyvsa.com.ar/web/credito.php?IDrecord=".$_POST["idcredito"];
+// $mensaje .= "LINK: https://asignacion.derkayvargas.com/ventas/web/credito.php?IDrecord=".$_POST["idcredito"];
 
 
 // $parados = "rukyguerra@derkayvargas.com.ar, vargasofredy@derkayvargas.com.ar, lauraderka@derkayvargas.com.ar,".$usuario["email"];

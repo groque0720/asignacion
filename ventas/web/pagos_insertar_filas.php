@@ -110,10 +110,10 @@ $mensaje .= "MODELO: '".$modelo["modelo"]."'\n";
 $mensaje .= "---------------------------------\n";
 //$mensaje .= $usuario["email"]."\n";
 $mensaje .= "VER DETALLE DE PAGOS \n";
-$mensaje .= "http://dyvsa.com.ar/web/pago.php?IDrecord=".$cliente["idcliente"]."\n";
+$mensaje .= "https://asignacion.derkayvargas.com/ventas/web/pago.php?IDrecord=".$cliente["idcliente"]."\n";
 $mensaje .= "---------------------------------\n";
 $mensaje .= "VER RESERVA \n";
-$mensaje .= "http://dyvsa.com.ar/web/reserva_web.php?IDrecord=".$_POST["idreserva"];
+$mensaje .= "https://asignacion.derkayvargas.com/ventas/web/reserva_web.php?IDrecord=".$_POST["idreserva"];
 
 
 $parados = "lauraderka@derkayvargas.com.ar, rukyguerra@derkayvargas.com.ar, vargasofredy@derkayvargas.com.ar, danielvicentin@derkayvargas.com.ar,".$usuario["email"];

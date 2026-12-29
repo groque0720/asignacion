@@ -44,7 +44,7 @@ $headers = 'From: online@dyv-online.com.ar' . "\r\n" .
 	$mensaje .= "CORRECCION: ".$_POST["mensaje"]."\n";
 	$mensaje .= "AUTOR: ".$_POST["usuario_a"]."\n";
 	$mensaje .= "--------- \n";
-	$mensaje .= "Link: http://dyv-online.com.ar/web/reserva.php?IDrecord=".$_POST["nrores"];
+	$mensaje .= "Link: https://asignacion.derkayvargas.com/ventas/web/reserva.php?IDrecord=".$_POST["nrores"];
 
 	mail($para, $titulo, $mensaje, $headers);
 	mail($parados, $titulo, $mensaje, $headers);
